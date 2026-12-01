@@ -232,10 +232,13 @@
 
       <section class="tracker" id="tracker">
         <div class="earth-wrap">
-          <div class="earth" role="img" aria-label="A night view of Earth, with Santa’s sleigh crossing it">
-            <img class="sleigh-art" src="assets/images/games/game-sleigh.png" alt="" />
-          </div>
-          <p class="globe-caption">Christmas Eve · the sleigh leaves the workshop</p>
+          <div
+            class="globe-stage"
+            id="globe"
+            role="img"
+            aria-label="The same 3D Earth as the app. Drag to spin. Santa’s sleigh follows the Christmas Eve route toward London."
+          ></div>
+          <p class="globe-caption">Drag to spin · the same globe as the app</p>
         </div>
         <div>
           <p class="eyebrow">02 — The night</p>
@@ -403,5 +406,6 @@
     </footer>
 
     <script src="main.js"></script>
+    <script type="module" src="globe.js"></script>
   </body>
 </html>

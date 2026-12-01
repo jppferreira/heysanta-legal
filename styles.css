@@ -631,27 +631,42 @@ h2 {
   padding: 2rem 0 3.5rem;
 }
 
-.earth {
-  width: min(320px, 100%);
+.globe-stage {
+  position: relative;
+  width: min(420px, 100%);
   aspect-ratio: 1;
   margin: 0 auto;
-  border-radius: 50%;
-  background: url("assets/textures/earth/earth-night.jpg") center / 180% auto;
-  box-shadow:
-    inset -28px -16px 40px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(244, 200, 106, 0.35),
-    0 24px 50px rgba(0, 0, 0, 0.4);
-  position: relative;
-  animation: spin-earth 28s linear infinite;
+  touch-action: none;
+  cursor: grab;
 }
 
-.sleigh-art {
+.globe-stage:active { cursor: grabbing; }
+
+.globe-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.globe-labels {
   position: absolute;
-  width: 72px;
-  left: 58%;
-  top: 34%;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
-  animation: drift 6s ease-in-out infinite;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.globe-labels span {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 26, 0.72);
+  border: 1px solid rgba(244, 200, 106, 0.45);
+  color: #fff3c4;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .globe-caption { text-align: center; margin: 0.8rem 0 0; }
@@ -863,10 +878,6 @@ h2 {
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(18px, 10px); }
 }
-@keyframes spin-earth {
-  from { background-position-x: 0%; }
-  to { background-position-x: 180%; }
-}
 @keyframes fill { from { width: 0; } }
 
 @media (max-width: 900px) {
@@ -892,7 +903,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hanging, .splash-medal, .earth, .sleigh-art, .meters b::before, .santa-loop {
+  .hanging, .splash-medal, .meters b::before, .santa-loop {
     animation: none;
     transition: none;
   }
