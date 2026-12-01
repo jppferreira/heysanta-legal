@@ -199,71 +199,95 @@ function turn(button, label) {
 document.querySelector("#match-reset").addEventListener("click", deal);
 deal();
 
-const RIBBON = [
-  "assets/images/games/game-sleigh.png",
-  "assets/images/games/game-reindeer.png",
-  "assets/images/games/game-tree.png",
-  "assets/images/games/game-star.png",
-  "assets/images/games/game-bell.png",
-  "assets/images/games/game-cookie.png",
-  "assets/images/games/game-present.png",
-  "assets/images/games/game-sack.png",
-  "assets/images/games/game-carrot.png",
-  "assets/images/games/game-chimney.png",
-  "assets/images/games/game-ornament-gold.png",
-  "assets/images/games/game-ornament-red.png",
-  "assets/images/games/game-ornament-green.png",
-  "assets/images/games/game-ornament-blue.png",
-  "assets/images/games/memory/front-elf-green.png",
-  "assets/images/games/memory/front-santa-hat.png",
-  "assets/images/games/match-star.png",
-  "assets/images/games/match-present.png",
-];
-
-const track = document.querySelector("#marquee");
-if (track) {
-  const make = () =>
-    RIBBON.map((src) => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      return img;
-    });
-  track.append(...make(), ...make());
-}
-
 const canvas = document.querySelector("#snow");
 if (!reduced && canvas) {
   const ctx = canvas.getContext("2d");
   let flakes = [];
   let frame = 0;
-  const spawn = (anywhere) => ({
-    x: Math.random() * canvas.width,
-    y: anywhere ? Math.random() * canvas.height : -8,
-    r: Math.random() * 1.7 + 0.4,
-    s: Math.random() * 0.55 + 0.18,
-    drift: Math.random() * Math.PI * 2,
-  });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const spawn = (anywhere) => {
+    const depth = Math.random();
+    const near = depth > 0.82;
+    const mid = depth > 0.45;
+    return {
+      x: Math.random() * window.innerWidth,
+      y: anywhere ? Math.random() * window.innerHeight : -24,
+      r: near ? 7 + Math.random() * 8 : mid ? 2.4 + Math.random() * 2.2 : 0.6 + Math.random() * 1.1,
+      s: near ? 1.15 + Math.random() * 0.8 : mid ? 0.45 + Math.random() * 0.45 : 0.15 + Math.random() * 0.25,
+      drift: Math.random() * Math.PI * 2,
+      spin: Math.random() * Math.PI * 2,
+      spinSpeed: (Math.random() - 0.5) * (near ? 0.03 : 0.015),
+      kind: near ? "flake" : mid ? "star" : "dot",
+      alpha: near ? 0.82 : mid ? 0.7 : 0.45,
+    };
+  };
+
+  const drawFlake = (flake) => {
+    const arm = flake.r;
+    ctx.save();
+    ctx.translate(flake.x, flake.y);
+    ctx.rotate(flake.spin);
+    ctx.strokeStyle = `rgba(255, 253, 247, ${flake.alpha})`;
+    ctx.fillStyle = `rgba(255, 246, 214, ${flake.alpha})`;
+    ctx.lineWidth = Math.max(0.8, arm * 0.12);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i < 6; i += 1) {
+      const angle = (Math.PI / 3) * i;
+      const x = Math.cos(angle) * arm;
+      const y = Math.sin(angle) * arm;
+      ctx.moveTo(0, 0);
+      ctx.lineTo(x, y);
+      if (flake.kind === "flake") {
+        const bx = Math.cos(angle) * arm * 0.55;
+        const by = Math.sin(angle) * arm * 0.55;
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(angle + 0.7) * arm * 0.28, by + Math.sin(angle + 0.7) * arm * 0.28);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(angle - 0.7) * arm * 0.28, by + Math.sin(angle - 0.7) * arm * 0.28);
+      }
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(0.8, arm * 0.16), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
   const resize = () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const count = Math.min(110, Math.max(36, Math.floor(window.innerWidth / 16)));
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(220, Math.max(70, Math.floor(window.innerWidth / 8)));
     flakes = Array.from({ length: count }, () => spawn(true));
   };
+
   const tick = () => {
     frame += 1;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const wind = Math.sin(frame * 0.004) * 0.65;
     for (const flake of flakes) {
       flake.y += flake.s;
-      flake.x += Math.sin(flake.drift + frame * 0.01) * 0.35;
-      if (flake.y > canvas.height + 4) Object.assign(flake, spawn(false));
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(255, 253, 247, ${0.25 + flake.r * 0.16})`;
-      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      ctx.fill();
+      flake.x += wind * flake.s + Math.sin(flake.drift + frame * 0.01) * (flake.kind === "dot" ? 0.15 : 0.45);
+      flake.spin += flake.spinSpeed;
+      if (flake.y > window.innerHeight + flake.r) Object.assign(flake, spawn(false));
+      if (flake.x < -30) flake.x = window.innerWidth + 20;
+      if (flake.x > window.innerWidth + 30) flake.x = -20;
+      if (flake.kind === "dot") {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 253, 247, ${flake.alpha})`;
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        drawFlake(flake);
+      }
     }
     requestAnimationFrame(tick);
   };
+
   resize();
   window.addEventListener("resize", resize);
   tick();

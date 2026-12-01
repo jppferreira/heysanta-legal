@@ -140,7 +140,8 @@ button, .btn { font: inherit; }
 .hero-copy,
 .hero-stage { position: relative; z-index: 1; }
 
-.hero::before {
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -149,9 +150,31 @@ button, .btn { font: inherit; }
   transform: translateX(-50%);
   width: 100vw;
   height: 100%;
+  pointer-events: none;
+}
+
+.hero::before {
   background:
-    linear-gradient(180deg, rgba(11, 15, 26, 0.2), rgba(11, 15, 26, 0.55) 70%, #0b0f1a),
-    url("assets/images/figma/landing-bg.png") center 30% / cover no-repeat;
+    radial-gradient(42rem 18rem at 82% 0%, rgba(244, 200, 106, 0.2), transparent 62%),
+    radial-gradient(36rem 22rem at 6% 28%, rgba(180, 38, 46, 0.16), transparent 58%),
+    radial-gradient(50rem 16rem at 48% 8%, rgba(120, 160, 210, 0.14), transparent 70%),
+    linear-gradient(180deg, #182033 0%, #0d1322 46%, #0b0f1a 100%);
+}
+
+.hero::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, #fffdf7 55%, transparent 57%),
+    radial-gradient(1.2px 1.2px at 18% 42%, #fff3c4 55%, transparent 57%),
+    radial-gradient(1.6px 1.6px at 27% 16%, #fff 55%, transparent 57%),
+    radial-gradient(1px 1px at 36% 58%, #fffdf7 55%, transparent 57%),
+    radial-gradient(1.4px 1.4px at 49% 24%, #fff6d6 55%, transparent 57%),
+    radial-gradient(1px 1px at 58% 48%, #fff 55%, transparent 57%),
+    radial-gradient(1.7px 1.7px at 67% 14%, #fff3c4 55%, transparent 57%),
+    radial-gradient(1.1px 1.1px at 74% 62%, #fffdf7 55%, transparent 57%),
+    radial-gradient(1.5px 1.5px at 83% 28%, #fff 55%, transparent 57%),
+    radial-gradient(1px 1px at 91% 46%, #fff6d6 55%, transparent 57%),
+    radial-gradient(1.3px 1.3px at 14% 72%, #fffdf7 55%, transparent 57%),
+    radial-gradient(1.6px 1.6px at 63% 76%, #fff 55%, transparent 57%);
 }
 
 .kicker, .eyebrow {
@@ -749,9 +772,6 @@ h2 {
 
 .match-status { min-height: 1.5em; font-weight: 800; color: var(--champagne); }
 
-.marquee { overflow: hidden; padding: 0.4rem 0 2rem; }
-.marquee-track { display: flex; gap: 1rem; width: max-content; animation: march 38s linear infinite; }
-.marquee-track img { width: 84px; height: 84px; object-fit: contain; }
 
 .tongues { padding: 1rem 0 2.5rem; }
 .tongues h2 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); }
@@ -848,10 +868,6 @@ h2 {
   to { background-position-x: 180%; }
 }
 @keyframes fill { from { width: 0; } }
-@keyframes march {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
@@ -876,7 +892,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hanging, .splash-medal, .earth, .sleigh-art, .marquee-track, .meters b::before, .santa-loop {
+  .hanging, .splash-medal, .earth, .sleigh-art, .meters b::before, .santa-loop {
     animation: none;
     transition: none;
   }
