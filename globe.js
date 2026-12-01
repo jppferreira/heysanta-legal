@@ -185,7 +185,7 @@ function createSleigh() {
     group.add(deer);
   });
   group.userData.gallopLegs = gallopLegs;
-  group.scale.setScalar(1.15);
+  group.scale.setScalar(0.46);
   return group;
 }
 
