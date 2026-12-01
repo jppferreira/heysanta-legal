@@ -1,0 +1,89 @@
+@import url("fonts/faces.css");
+
+:root {
+  --midnight: #0b0f1a;
+  --snow: #fffdf7;
+  --mist: #c7d0e0;
+  --champagne: #fff3c4;
+  --shimmer: #f4c86a;
+  --line: rgba(244, 200, 106, 0.28);
+  --serif: "Berkshire Swash", cursive;
+  --display: "Fredoka", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--midnight);
+  color: var(--snow);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color-scheme: dark;
+}
+
+a { color: var(--champagne); }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 6vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--snow);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.top nav { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.top nav a { font-weight: 800; text-decoration: none; }
+.top nav a[aria-current="page"] { color: var(--snow); text-decoration: underline; text-underline-offset: 0.25em; }
+
+main { width: min(760px, calc(100% - 12vw)); margin: 0 auto; padding: 2.4rem 0 4rem; }
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--shimmer);
+}
+
+h2 {
+  margin: 2rem 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.meta, p, li { color: var(--mist); }
+.meta { font-size: 0.92rem; }
+ul { padding-left: 1.2rem; }
+li { margin: 0.25rem 0; }
+
+.foot {
+  padding: 1.4rem 6vw 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--mist);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }

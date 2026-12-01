@@ -1,92 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>heySanta Legal</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0b0f1a;
-      color: #fffdf7;
-      line-height: 1.6;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px 20px 72px;
-    }
-    h1 {
-      color: #f4c86a;
-      font-size: 1.85rem;
-      line-height: 1.25;
-      margin: 0 0 0.4rem;
-    }
-    .meta {
-      color: #8b95a8;
-      font-size: 0.95rem;
-      margin: 0 0 1.75rem;
-    }
-    p { color: #c7d0e0; margin: 0.6rem 0; }
-    ul {
-      list-style: none;
-      margin: 1.5rem 0;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-    }
-    a.card {
-      display: block;
-      color: #fffdf7;
-      text-decoration: none;
-      background: #131826;
-      border: 1px solid #243044;
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    a.card strong {
-      display: block;
-      color: #f4c86a;
-      font-size: 1.1rem;
-      margin-bottom: 0.25rem;
-    }
-    a.card span { color: #c7d0e0; font-size: 0.95rem; }
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid #243044;
-      color: #8b95a8;
-      font-size: 0.95rem;
-    }
-    footer a { color: #f4c86a; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>heySanta Legal</h1>
-    <p class="meta">Last updated 30 November 2026</p>
-    <p>These pages describe how J P FERREIRA CREATIVE LTD runs the heySanta app, including privacy practices and terms of use. They apply to both the Apple App Store and Google Play listings.</p>
-    <ul>
-      <li>
-        <a class="card" href="privacy.html">
-          <strong>Privacy Policy</strong>
-          <span>What data stays on the device, what leaves it, and how to contact us.</span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="terms.html">
-          <strong>Terms of Use</strong>
-          <span>Parental responsibility, what the app does, and acceptable use.</span>
-        </a>
-      </li>
-    </ul>
-    <footer>
-      <p>J P FERREIRA CREATIVE LTD<br />
-      <a href="mailto:hello@jppferreira.com">hello@jppferreira.com</a></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>heySanta — A golden call to the North Pole</title>
+    <meta
+      name="description"
+      content="heySanta is a private Christmas app. Call Santa, follow the sleigh, peek through the North Pole cameras, play Gift match and Merry words, and keep every memory on the family phone."
+    />
+    <meta name="theme-color" content="#0B0F1A" />
+    <meta property="og:title" content="heySanta — A golden call to the North Pole" />
+    <meta
+      property="og:description"
+      content="Santa picks up. He knows their name, answers in their language, and the memory stays on your phone."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/figma/live-call-bg.png" />
+    <link rel="icon" href="assets/images/figma/splash-medallion.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the story</a>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="sky" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top">
+        <img src="assets/images/figma/splash-medallion.png" alt="" width="36" height="36" />
+        <span>heySanta</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <nav id="nav-links" class="nav-links">
+        <a href="#screens">Screens</a>
+        <a href="#call">The call</a>
+        <a href="#tracker">Sleigh</a>
+        <a href="#cams">Cams</a>
+        <a href="#games">Games</a>
+        <a href="#parents">Parents</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="kicker">✦ Follow Santa &amp; peek inside the North Pole ✦</p>
+          <h1>heySanta</h1>
+          <p class="lede">
+            A private Christmas call for the child you love. Santa knows their name,
+            answers in their language, and the evening stays on your phone.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#call">Watch Santa pick up</a>
+            <a class="btn btn-ghost" href="#screens">See the app</a>
+          </div>
+          <ul class="hero-facts">
+            <li>Live call</li>
+            <li>Sleigh tracker</li>
+            <li>Five workshop cams</li>
+            <li>Six languages</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" id="call">
+          <img
+            class="hanging"
+            src="assets/images/figma/magic-medallion.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <div class="device device-hero">
+            <div class="device-screen call-screen">
+              <video
+                class="santa-loop is-on"
+                data-state="idle"
+                src="assets/santa-loops/idle.mp4"
+                muted
+                loop
+                playsinline
+                autoplay
+              ></video>
+              <video class="santa-loop" data-state="listening" src="assets/santa-loops/listening.mp4" muted loop playsinline></video>
+              <video class="santa-loop" data-state="laughing" src="assets/santa-loops/laughing.mp4" muted loop playsinline></video>
+              <video class="santa-loop" data-state="nice_list" src="assets/santa-loops/nice_list.mp4" muted loop playsinline></video>
+              <video class="santa-loop" data-state="waving" src="assets/santa-loops/waving.mp4" muted loop playsinline></video>
+              <div class="call-ui">
+                <div class="call-top">
+                  <span class="live-pill"><i></i> Live · <span id="call-clock">00:00</span></span>
+                  <strong>Santa Claus</strong>
+                </div>
+                <p class="call-mode" id="call-mode">On device · ready</p>
+                <div class="call-caption">
+                  <small>Santa · live caption</small>
+                  <p id="call-line">Santa is in the workshop, ready when you are.</p>
+                </div>
+                <div class="call-controls" aria-hidden="true">
+                  <span><img src="assets/images/figma/sparkle.svg" alt="" />Magic</span>
+                  <span><img src="assets/images/figma/mic.svg" alt="" />Mute</span>
+                  <span class="end"><img src="assets/images/figma/icon-hang-up.svg" alt="" />End</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="states" id="states" role="tablist" aria-label="Santa’s reactions">
+            <button type="button" role="tab" data-state="idle" aria-selected="true">Idle</button>
+            <button type="button" role="tab" data-state="listening" aria-selected="false">Listening</button>
+            <button type="button" role="tab" data-state="laughing" aria-selected="false">Laughing</button>
+            <button type="button" role="tab" data-state="nice_list" aria-selected="false">Nice list</button>
+            <button type="button" role="tab" data-state="waving" aria-selected="false">Waving</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="What the evening holds">
+        <p>He listens. He laughs. He waves from the workshop.</p>
+      </section>
+
+      <section class="screens" id="screens">
+        <div class="section-head">
+          <p class="eyebrow">The app, screen by screen</p>
+          <h2>Open the phone.</h2>
+          <p>Splash, home, the live call, the sleigh map, the arcade, and the memory book — the same gold night the app is built from.</p>
+        </div>
+        <div class="film-controls">
+          <button type="button" id="film-prev" aria-label="Previous screen">←</button>
+          <button type="button" id="film-next" aria-label="Next screen">→</button>
+        </div>
+        <div class="film" id="film" tabindex="0">
+          <figure class="device">
+            <div class="device-screen splash-screen">
+              <img src="assets/images/figma/splash-bg.png" alt="" />
+              <div class="splash-copy">
+                <img src="assets/images/figma/splash-medallion.png" alt="" class="splash-medal" />
+                <p class="script">heySanta</p>
+                <p>Follow Santa &amp; peek inside the North Pole</p>
+              </div>
+            </div>
+            <figcaption>Splash</figcaption>
+          </figure>
+
+          <figure class="device">
+            <div class="device-screen home-screen">
+              <img class="fill" src="assets/images/figma/landing-bg.png" alt="" />
+              <div class="home-ui">
+                <span class="ready">Santa ready</span>
+                <div class="home-hero">
+                  <p>✦ Welcome to the ✦</p>
+                  <p class="script">North Pole</p>
+                  <p>Santa is in his workshop and can’t wait to hear from Lily.</p>
+                </div>
+                <div class="home-cta">
+                  <span class="gold-pill"><img src="assets/images/figma/phone-dark.svg" alt="" /> Call Santa</span>
+                  <span class="glass-pill"><img src="assets/images/figma/map-pin.svg" alt="" /> Track Santa’s sleigh</span>
+                </div>
+                <div class="tabs">
+                  <span>Tracker</span>
+                  <span>Games</span>
+                  <span class="tab-call"><img src="assets/icon.png" alt="" /></span>
+                  <span>Memories</span>
+                  <span>Cams</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>Home</figcaption>
+          </figure>
+
+          <figure class="device">
+            <div class="device-screen">
+              <img
+                class="fill"
+                src="assets/images/figma/live-call-bg.png"
+                alt="Live call screen. Santa waves, a caption reads that Lily helped her brother tidy up, and the controls are Magic, Mute, Camera, and End."
+              />
+            </div>
+            <figcaption>Live call</figcaption>
+          </figure>
+
+          <figure class="device">
+            <div class="device-screen">
+              <img
+                class="fill shot-top"
+                src="assets/images/figma/tracker-map-bg.png"
+                alt="Santa Tracker on Christmas Eve. The sleigh route runs London, Paris, Moscow, Tokyo, with an ETA and gifts delivered."
+              />
+            </div>
+            <figcaption>Sleigh map</figcaption>
+          </figure>
+
+          <figure class="device">
+            <div class="device-screen games-screen">
+              <p class="arcade-kicker">North Pole arcade</p>
+              <p class="script small">Oh, what fun!</p>
+              <img src="assets/images/games/arcade-santa-hero.png" alt="Clay Santa with presents and a Christmas tree" />
+              <p class="lets">Let’s play</p>
+              <div class="game-tiles">
+                <div>
+                  <img src="assets/images/games/arcade-present.png" alt="" />
+                  <strong>Gift match</strong>
+                  <span>Find the festive pairs</span>
+                </div>
+                <div>
+                  <img src="assets/images/games/arcade-tree.png" alt="" />
+                  <strong>Merry words</strong>
+                  <span>A little word wonder</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>Games</figcaption>
+          </figure>
+
+          <figure class="device">
+            <div class="device-screen memory-screen">
+              <img class="book" src="assets/images/figma/memory-book.svg" alt="" />
+              <p class="arcade-kicker">Memory book</p>
+              <p class="script small">Kept on this phone</p>
+              <article>
+                <img src="assets/images/figma/connecting-santa-medallion.png" alt="" />
+                <div>
+                  <strong>Lily · 4 min</strong>
+                  <p>“Ho ho ho, Lily! I hear you helped your brother tidy up — that’s real Nice List magic.”</p>
+                </div>
+              </article>
+              <p class="memory-note">heySanta does not keep a backup. A parent can copy a video into iCloud Drive or Google Drive.</p>
+            </div>
+            <figcaption>Memories</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="tracker" id="tracker">
+        <div class="earth-wrap">
+          <div class="earth" role="img" aria-label="A night view of Earth, with Santa’s sleigh crossing it">
+            <img class="sleigh-art" src="assets/images/games/game-sleigh.png" alt="" />
+          </div>
+          <p class="globe-caption">Christmas Eve · the sleigh leaves the workshop</p>
+        </div>
+        <div>
+          <p class="eyebrow">02 — The night</p>
+          <h2>Follow the sleigh.</h2>
+          <p class="mist">
+            Before the big night, the workshop is already busy. On Christmas Eve,
+            spin the globe and watch the route bend toward home.
+          </p>
+          <ul class="meters">
+            <li>
+              <span>Gift production</span>
+              <b style="--p: 86%"></b>
+            </li>
+            <li>
+              <span>Elves working</span>
+              <b style="--p: 92%"></b>
+            </li>
+            <li>
+              <span>Rudolph readiness</span>
+              <b style="--p: 78%"></b>
+            </li>
+            <li>
+              <span>Hot cocoa</span>
+              <b style="--p: 64%"></b>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cams" id="cams">
+        <div class="section-head">
+          <p class="eyebrow">03 — North Pole cams</p>
+          <h2>Five windows, still rolling.</h2>
+          <p>The same camera loops as the app. Pick a room.</p>
+        </div>
+        <div class="cam-layout">
+          <div class="cam-stage">
+            <video id="cam" muted loop playsinline></video>
+            <span class="live-pill on-video"><i></i> Live</span>
+            <p id="cam-caption"></p>
+          </div>
+          <div class="cam-tabs" role="tablist" aria-label="North Pole cameras">
+            <button type="button" role="tab" aria-selected="true" data-file="cam-01-outside-cctv-loop-30s.mp4" data-caption="Rudolph and friends, munching carrots.">
+              <img src="assets/images/figma/cams/icon-tree.svg" alt="" />
+              Reindeer stable
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file="cam-02-workshop-cctv-loop-30s.mp4" data-caption="Toy Train 402 rolling down the belt.">
+              <img src="assets/images/figma/cams/icon-hammer.svg" alt="" />
+              Santa’s workshop
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file="cam-03-kitchen-cctv-loop-30s.mp4" data-caption="Fresh cookies and gingerbread, just out of the oven.">
+              <img src="assets/images/figma/cams/icon-cookie.svg" alt="" />
+              Bakery kitchen
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file="cam-04-mischievous-cctv-loop-30s.mp4" data-caption="Uh-oh. Jingle got tangled in the fairy lights.">
+              <img src="assets/images/figma/cams/icon-mischief.svg" alt="" />
+              Mischievous elves
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-file="cam-05-exterior-cctv-loop-30s.mp4" data-caption="Fresh snow piling up outside the workshop.">
+              <img src="assets/images/figma/cams/icon-house.svg" alt="" />
+              Workshop exterior
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="games" id="games">
+        <div class="play-copy">
+          <p class="eyebrow">04 — The arcade</p>
+          <h2>Gift match.</h2>
+          <p class="mist">Find the festive pairs. The cards are the ones from the app. Merry words sits beside them: little letters, a large amount of Christmas spirit. Nice points for a brave round, and a daily unwrap.</p>
+          <div class="word-row">
+            <img src="assets/images/games/words-rudolph.png" alt="Rudolph, from Merry words" />
+            <img src="assets/images/games/words-tree.png" alt="A Christmas tree, from Merry words" />
+            <img src="assets/images/games/arcade-trophy.png" alt="A gold trophy for the nice list" />
+          </div>
+          <p class="match-status" id="match-status" role="status">Tap a card. Find its twin.</p>
+          <button type="button" class="btn btn-ghost" id="match-reset">Shuffle</button>
+        </div>
+        <div class="match-table" id="match-table"></div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+
+      <section class="tongues" aria-labelledby="lang-title">
+        <h2 id="lang-title">He answers in their language.</h2>
+        <ul>
+          <li><span>EN</span> English</li>
+          <li><span>ES</span> Español</li>
+          <li><span>FR</span> Français</li>
+          <li><span>PT</span> Português</li>
+          <li><span>DE</span> Deutsch</li>
+          <li><span>IT</span> Italiano</li>
+        </ul>
+        <p class="mist center">One phone can hold more than one child. Each profile keeps its own name, age, and wishes — and never needs an account.</p>
+      </section>
+
+      <section class="parents" id="parents">
+        <div>
+          <p class="eyebrow">For the grown-ups</p>
+          <h2>Quietly looked after.</h2>
+          <p class="mist">
+            The magic is for children. The keys stay with a parent. Replies are prepared
+            on the phone. A richer voice can be allowed by a parent. There is no sign-in
+            and no automatic cloud of family memories.
+          </p>
+          <img class="seal" src="assets/images/figma/shield.svg" alt="" />
+        </div>
+        <ul class="care">
+          <li>
+            <img src="assets/images/figma/lock.svg" alt="" />
+            <div>
+              <strong>On this phone</strong>
+              <span>Profiles, wishes, and memory videos live on the device.</span>
+            </div>
+          </li>
+          <li>
+            <img src="assets/images/figma/face-id.svg" alt="" />
+            <div>
+              <strong>A guardian PIN</strong>
+              <span>Four digits, stored securely, required before anyone wipes the app. A grown-up check sits in front of settings.</span>
+            </div>
+          </li>
+          <li>
+            <img src="assets/images/figma/memory-book.svg" alt="" />
+            <div>
+              <strong>No backup of our own</strong>
+              <span>A parent may copy a memory into iCloud Drive or Google Drive. If that copy is deleted, it is gone.</span>
+            </div>
+          </li>
+          <li>
+            <img src="assets/images/figma/check.svg" alt="" />
+            <div>
+              <strong>Read it first</strong>
+              <span>The <a href="privacy.html">privacy policy</a>, <a href="terms.html">terms of use</a>, and <a href="cookies.html">cookie policy</a> are here, and the same notice opens inside the app before setup continues.</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="close" id="get">
+        <img
+          class="store-banner"
+          src="assets/store/app-store-search-results-3840x2560.png"
+          alt="heySanta. Call Santa. Santa waves, a small bell beside his hat."
+        />
+        <p class="kicker">Until Christmas Eve</p>
+        <h2>The line to the workshop is open.</h2>
+        <p class="mist">heySanta is a Christmas app for iPhone and Android.</p>
+        <div class="store-icons">
+          <img src="assets/store/app-store-icon-1024.png" alt="heySanta app icon" width="72" height="72" />
+          <img src="assets/store/play-store-icon-512.png" alt="" width="72" height="72" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="brand-foot">heySanta</p>
+      <p>A golden call to the North Pole.</p>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="cookies.html">Cookie policy</a>
+      </nav>
+      <p class="fine">This website does not use cookies. UK GDPR and EU GDPR rights are explained in the privacy policy.</p>
+      <p class="fine">© <span id="year">2026</span> J P FERREIRA CREATIVE LTD. Company number 10483116. 66 Paul Street, London, EC2A 4NA.</p>
     </footer>
-  </main>
-</body>
+
+    <script src="main.js"></script>
+  </body>
 </html>
