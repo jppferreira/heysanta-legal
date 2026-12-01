@@ -74,10 +74,9 @@ button, .btn { font: inherit; }
   z-index: 5;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 5vw;
-  background: rgba(11, 15, 26, 0.78);
+  gap: 1.25rem;
+  padding: 0.7rem 5vw;
+  background: rgba(11, 15, 26, 0.88);
   backdrop-filter: blur(16px);
 }
 
@@ -100,14 +99,12 @@ button, .btn { font: inherit; }
   box-shadow: 0 0 0 1px rgba(244, 200, 106, 0.45);
 }
 
-.nav-end {
+.nav-links {
   display: flex;
   align-items: center;
   gap: 1.15rem;
   margin-left: auto;
 }
-
-.nav-links { display: flex; gap: 1.15rem; }
 
 .store-badge {
   display: inline-flex;
@@ -137,6 +134,7 @@ button, .btn { font: inherit; }
 
 .nav-toggle {
   display: none;
+  margin-left: auto;
   color: #2a1c08;
   background: var(--shimmer);
   border: 0;
@@ -157,8 +155,7 @@ button, .btn { font: inherit; }
   grid-template-columns: 1.05fr 0.95fr;
   gap: 2.5rem;
   align-items: center;
-  min-height: calc(100vh - 72px);
-  padding: 2.2rem 0 3.5rem;
+  padding: 1.25rem 0 2.6rem;
 }
 
 .hero-copy,
@@ -237,7 +234,10 @@ h2 {
   gap: 0.75rem;
 }
 
-.hero-actions { margin: 1.4rem 0 1rem; }
+.hero-actions {
+  align-items: center;
+  margin: 1.15rem 0 0.9rem;
+}
 
 .hero-facts {
   margin: 0;
@@ -903,15 +903,17 @@ h2 {
 
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
-  .nav-end { gap: 0.7rem; }
   .nav-links {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    margin: 0;
     flex-direction: column;
-    padding: 0.3rem 6vw 0.8rem;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.2rem 6vw 0.7rem;
     background: rgba(11, 15, 26, 0.97);
     border-bottom: 1px solid var(--line);
   }
